@@ -293,7 +293,7 @@ def _parse_program_json(raw: str) -> dict:
 def _query_timeout() -> float:
     """Live-path HTTP client timeout (seconds), env-configurable.
 
-    Local reasoning models (e.g. qwen3:30b) can take 40-220s/call, so the default
+    Local reasoning models (qwen3:30b took 40-220s; qwen4:35b-a3b is faster) can be slow, so the default
     is generous (600s). Override with ``SBT_QUERY_TIMEOUT``.
     """
     return float(os.environ.get("SBT_QUERY_TIMEOUT", "600"))
@@ -306,7 +306,7 @@ def _default_llm_fn(system_prompt: str, user_prompt: str) -> str:
     import httpx  # type: ignore[import-untyped]
 
     url = os.environ.get("OLLAMA_URL", "http://127.0.0.1:11434").rstrip("/")
-    model = os.environ.get("SBT_QUERY_MODEL", "qwen3:30b")
+    model = os.environ.get("SBT_QUERY_MODEL", "qwen4:35b-a3b")
     timeout = _query_timeout()
     payload = {
         "model": model,
@@ -575,7 +575,7 @@ def _print_result_summary(result: dict, program: dict) -> int:
 # CLI
 # ---------------------------------------------------------------------------
 
-DEFAULT_MODEL = os.environ.get("SBT_QUERY_MODEL", "qwen3:30b")
+DEFAULT_MODEL = os.environ.get("SBT_QUERY_MODEL", "qwen4:35b-a3b")
 
 
 def _build_parser() -> argparse.ArgumentParser:

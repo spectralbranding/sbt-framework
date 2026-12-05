@@ -56,7 +56,7 @@ NL question
 ## Local-first ($0)
 
 `compile_nl_to_program` takes an injectable `llm_fn`; the default does a local Ollama
-JSON-mode call (`OLLAMA_URL`, `SBT_QUERY_MODEL`, default `qwen3:30b`). No paid API.
+JSON-mode call (`OLLAMA_URL`, `SBT_QUERY_MODEL`, default `qwen4:35b-a3b` since 2026-12-05). No paid API.
 Tests inject a stub — no live LLM in CI.
 
 ## Usage
