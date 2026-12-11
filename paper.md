@@ -18,7 +18,7 @@ bibliography: paper.bib
 ---
 
 <!-- Maintainer checks before any JOSS submission (this comment is not rendered):
-     1. Confirm the Acknowledgements statement (funding and conflicts of interest).
+     1. Write the Acknowledgements statement (funding and conflicts of interest); the draft has a placeholder.
      2. JOSS requires related publications to be disclosed. Two scripts in this repository
         refer to a companion MethodsX article; add its reference here if it is published,
         in review or nearing submission.
@@ -59,7 +59,7 @@ Compositional-data software implements the geometry of Aitchison [-@aitchison198
 
 # Research impact statement
 
-The toolkit is used in two preprints by its author. The paper on the longitudinal decomposition of purpose advertising [@zharnikov2026r10] states that its temporal results are operationalised by the per-dimension velocity tracking of this toolkit. The paper on spectral immunity in AI-mediated brand perception [@zharnikov2026r21] lists this repository as its code resource in its data manifest. The repository documents no use by researchers other than its author. It has a public commit history, a changelog with tagged releases, continuous integration, contribution guidelines and a test suite of 168 tests.
+The toolkit is used in two preprints by its author. The paper on the longitudinal decomposition of purpose advertising [@zharnikov2026r10] states that its temporal results are operationalised by the per-dimension velocity tracking of this toolkit. The paper on spectral immunity in AI-mediated brand perception [@zharnikov2026r21] lists this repository as its code resource in its data manifest. The repository documents no use by researchers other than its author. It has a public commit history, a changelog with tagged releases, continuous integration, contribution guidelines and a test suite of 171 tests.
 
 # AI usage disclosure
 
@@ -69,6 +69,6 @@ The maintainer made the core design decisions, including the eight dimensions, t
 
 # Acknowledgements
 
-This work received no external financial support, and the author declares no conflict of interest.
+[Maintainer to confirm before submission: funding sources and any conflict of interest.]
 
 # References
