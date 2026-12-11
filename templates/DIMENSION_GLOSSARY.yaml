@@ -434,10 +434,12 @@ decision_thresholds:
   blind_spots:
     description: >
       A blind spot is a dimension where founder investment weight is
-      near zero but cohort weight exceeds 0.05. Blind spots are proven
-      to cause strictly larger alignment gaps than distributed
-      misallocation (R7 Proposition 3).
-    severity:
+      near zero (below 0.02) but cohort weight exceeds 0.05. The 2% and
+      5% cut-offs and the severity bands below are engineering
+      heuristics, not R7 results and not a theorem. R7 Proposition 3
+      concerns a founder weight of exactly zero, where the alignment gap
+      is strictly larger than under distributed misallocation.
+    severity:  # heuristic bands
       - cohort_weight_range: [0.05, 0.10]
         label: "Minor blind spot"
         prescription: "Allocate minimum viable investment (2-5% of budget)."

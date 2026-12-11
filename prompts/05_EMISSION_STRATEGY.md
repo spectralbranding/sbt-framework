@@ -54,7 +54,7 @@ Evaluate whether structural absence (designed scarcity) should be part of the st
 Track 0 finding: Structural absence is the most efficient signal type per unit of perception impact. Hermès creates more cloud density through what it DOESN'T do (no online sales, no discounts, no mass production) than through what it does. But this strategy requires: (a) existing demand to restrict, (b) consistency across all dimensions, (c) heritage to legitimize the restriction.
 
 ### 8. D/A Ratio Optimization (v2.0)
-Target the Goldilocks zone of 55-65% designed signals:
+Target the Goldilocks zone of 55-65% designed signals. This range is a calibration on five illustrative brands, not a theorem; use it as a reference range, not a proven optimum:
 - If currently too high (>80%): identify where authentic ambient signals should be cultivated
 - If currently too low (<40%): identify which ambient signals to counter or co-opt
 - Map specific dimensions where D/A ratio needs adjustment

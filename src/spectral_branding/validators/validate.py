@@ -80,7 +80,7 @@ class ValidationResult:
 
         if self.capacity:
             lines.append(
-                f"\nPositioning capacity: {self.capacity.n_brands}"
+                f"\nPositioning capacity (heuristic estimate): {self.capacity.n_brands}"
                 f"/{self.capacity.theoretical_max} "
                 f"({self.capacity.utilization:.1%})"
             )
@@ -92,7 +92,8 @@ class ValidationResult:
             )
             if self.allocation.blind_spot_dimensions:
                 lines.append(
-                    f"  Blind spots: {', '.join(self.allocation.blind_spot_dimensions)}"
+                    "  Blind spots (heuristic 2% / 5% cut-offs): "
+                    f"{', '.join(self.allocation.blind_spot_dimensions)}"
                 )
             if not self.allocation.multi_cohort_feasible:
                 lines.append("  Multi-cohort: INFEASIBLE (consider sub-brands)")
@@ -116,11 +117,14 @@ class ValidationResult:
                     if ar is not None:
                         opt, pess = ar
                         line += (
-                            f" — absorption in ~{opt:.1f}-{pess:.1f}"
+                            f" — heuristic absorption threshold in ~{opt:.1f}-{pess:.1f}"
                             f" {vr.period_label}s"
                         )
                     elif pta is not None:
-                        line += f" — absorption in ~{pta:.1f} {vr.period_label}s"
+                        line += (
+                            f" — heuristic absorption threshold in ~{pta:.1f}"
+                            f" {vr.period_label}s"
+                        )
                     lines.append(line)
 
         if self.specification:

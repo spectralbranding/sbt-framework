@@ -288,10 +288,23 @@ class TestCapacityAnalyzer:
         report = analyze_positioning_capacity(profiles)
         assert len(report.crowded_pairs) > 0
 
-    def test_r4_warning_present(self):
+    def test_capacity_warning_is_labelled_heuristic(self):
+        """The capacity figure is a heuristic estimate, not the R4 bound (#9)."""
         profiles = {k: v.tolist() for k, v in CANONICAL_BRANDS.items()}
         report = analyze_positioning_capacity(profiles)
-        assert any("R4 bound" in w for w in report.warnings)
+        capacity = [w for w in report.warnings if w.startswith("Capacity")]
+        assert len(capacity) == 1
+        assert "heuristic estimate" in capacity[0]
+        assert "not the R4 bound" in capacity[0]
+        assert not any("supports at most" in w for w in report.warnings)
+        assert not any(w.startswith("R4 bound") for w in report.warnings)
+
+    def test_default_capacity_estimate_unchanged(self):
+        """The computation is unchanged by the relabelling (#9)."""
+        assert estimate_packing_capacity(0.15) == 2011078
+        profiles = {k: v.tolist() for k, v in CANONICAL_BRANDS.items()}
+        report = analyze_positioning_capacity(profiles)
+        assert report.theoretical_max == 2011078
 
 
 # =============================================================================
@@ -335,6 +348,14 @@ class TestTrajectoryRisk:
     def test_r6_warning_present(self):
         report = analyze_trajectory_risk([5.0] * 8, "Test")
         assert any("R6" in w for w in report.warnings)
+
+    def test_absorption_threshold_labelled_heuristic(self):
+        """The 2.0 threshold is printed as a heuristic, not an R6 result (#10)."""
+        report = analyze_trajectory_risk([1.0] * 8, "Test")
+        risk = [w for w in report.warnings if "absorption risk" in w]
+        assert risk
+        assert "heuristic threshold of 2.0" in risk[0]
+        assert "not an R6 result" in risk[0]
 
     def test_mixing_time_formula_matches_r6(self):
         # R6 Theorem 3: tau_mix >= 2 / (lambda_gap * sigma_0^2)
@@ -706,6 +727,21 @@ class TestResourceAllocationValidator:
         )
         assert len(report.blind_spot_dimensions) > 0
         assert any("blind spot" in w.lower() for w in report.warnings)
+
+    def test_blind_spot_warning_labels_cutoffs_heuristic(self):
+        """The 2% / 5% cut-offs are printed as heuristics, not a theorem (#10)."""
+        from spectral_branding.validators.resource_allocation_validator import (
+            validate_resource_allocation,
+        )
+
+        report = validate_resource_allocation(
+            founder_weights=[0.3, 0.3, 0.2, 0.2, 0.0, 0.0, 0.0, 0.0],
+            cohort_weights={"target": [0.1] * 4 + [0.15] * 4},
+        )
+        blind = [w for w in report.warnings if "blind spot" in w.lower()]
+        assert blind
+        assert all("Heuristic cut-offs" in w for w in blind)
+        assert not any("strictly larger" in w for w in blind)
 
     def test_blind_spot_low_nonzero_weight(self):
         """Founder weight below 0.02 threshold should still flag as blind spot."""

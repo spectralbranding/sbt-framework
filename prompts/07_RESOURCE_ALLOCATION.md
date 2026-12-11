@@ -122,9 +122,9 @@ A blind spot is a dimension where:
 - Founder weight is near zero (< 0.02)
 - Cohort weight is significant (> 0.05)
 
-Blind spots are STRICTLY WORSE than distributed misallocation (R7 Proposition 3). A founder who ignores one dimension entirely causes more damage than a founder who spreads the same total error across multiple dimensions.
+The 2% and 5% cut-offs, and the severity bands below, are engineering heuristics of this toolkit. They are not R7 results and not a theorem. R7 Proposition 3 concerns a founder weight of exactly zero: a founder who ignores one dimension entirely causes a larger alignment gap than a founder who spreads the same total error across several dimensions. Treat a near-zero weight as a flag to investigate, not as a proven result.
 
-Severity:
+Severity (heuristic bands):
 - Cohort weight 0.05-0.10: Minor blind spot (allocate 2-5%)
 - Cohort weight 0.10-0.20: Significant blind spot (allocate 8-15%)
 - Cohort weight 0.20+: Critical blind spot (urgent reallocation)

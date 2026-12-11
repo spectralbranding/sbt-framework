@@ -7,7 +7,8 @@ process on S^7_+ with absorbing boundaries -- sufficiently negative
 conviction is irreversible.
 
 Key R6 results enforced:
-- Absorption risk: min coordinate analysis (low values -> absorbing boundary)
+- Absorption risk: min coordinate analysis (low values -> absorbing boundary),
+  scored against a heuristic threshold of 2.0, not an R6 result
 - Non-ergodicity: time averages != ensemble averages
 - Mixing time bounds on the perception manifold
 """
@@ -22,12 +23,14 @@ from spectral_branding.validators._math import (
 )
 
 # R6 constants
-# Minimum signal value before absorption risk becomes critical.
+# Heuristic threshold: signal value below which absorption risk is flagged.
 # On S^7_+, the absorbing boundary is where any coordinate -> 0.
 # NOTE: R6 models absorption at coordinate = 0 (the Dirichlet boundary).
-# This threshold is a practical engineering threshold that flags risk *before*
-# reaching the mathematical absorbing boundary, giving practitioners time to act.
-ABSORPTION_THRESHOLD = 2.0  # signal values below this are at risk
+# The value 2.0 on the 1-10 signal scale is an engineering heuristic, not an
+# R6 result and not a theorem. It flags risk *before* the boundary is reached,
+# so that practitioners have time to act. It sets the per-dimension risk
+# score, the overall risk class and the time-to-absorption estimates.
+ABSORPTION_THRESHOLD = 2.0  # heuristic: signal values below this are at risk
 
 # Mixing time lower bound for diffusion on S^7_+ (R6 Theorem 3).
 # R6 derives: tau_mix >= 2 / (lambda_gap * sigma_0^2)
@@ -119,7 +122,8 @@ def compute_velocity(
     VelocityReport
         Per-dimension velocity (signed rate of change per period),
         direction labels, acceleration (if 3+ snapshots),
-        linear time-to-absorption estimates, and conformal prediction
+        linear estimates of the periods until the heuristic absorption
+        threshold (``ABSORPTION_THRESHOLD``) is reached, and conformal prediction
         bands (if n_snapshots >= 4).
     """
     current = to_signal_array(current_signals)
@@ -246,7 +250,9 @@ def analyze_trajectory_risk(
 
     # Absorption risk per dimension
     # On S^7_+, each coordinate approaching 0 means approaching the absorbing
-    # boundary. R6 proves this is irreversible once crossed.
+    # boundary, which R6 shows is irreversible once crossed. The risk score
+    # itself is measured against the heuristic ABSORPTION_THRESHOLD, not
+    # against the boundary.
     for i, dim_name in enumerate(DIMENSIONS):
         if arr[i] <= 0:
             risk = 1.0
@@ -275,7 +281,9 @@ def analyze_trajectory_risk(
         dims_str = ", ".join(report.high_risk_dimensions)
         report.warnings.append(
             f"{brand_name}: {report.overall_risk.upper()} absorption risk on "
-            f"[{dims_str}]. R6 Theorem 4: once a dimension reaches the "
+            f"[{dims_str}]. Risk is scored against a heuristic threshold of "
+            f"{ABSORPTION_THRESHOLD:.1f} on the 1-10 scale, not an R6 result. "
+            "R6 Theorem 4: once a dimension reaches the "
             "absorbing boundary, recovery is impossible. "
             "Prioritize reinforcement on these dimensions."
         )
@@ -312,7 +320,8 @@ def analyze_trajectory_risk(
                         f"{brand_name}: {dim_name} declining at "
                         f"{vr.velocity[dim_name]:+.2f}/{vr.period_label}. "
                         f"Linear estimate: ~{pta:.1f} {vr.period_label}s "
-                        f"to absorbing boundary. "
+                        f"to the heuristic absorption threshold of "
+                        f"{ABSORPTION_THRESHOLD:.1f}. "
                         f"(R6: actual absorption is stochastic; "
                         f"this assumes constant velocity.)"
                     )

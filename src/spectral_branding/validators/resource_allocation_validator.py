@@ -38,9 +38,10 @@ DEFAULT_LAMBDA = 1.0
 # Tolerance for numerical comparisons
 NUMERICAL_TOL = 1e-8
 
-# Blind spot threshold: founder weight below this is considered near-zero.
-# Cohort weight above BLIND_SPOT_COHORT_MIN on the same dimension triggers
-# a blind spot warning. These are engineering heuristics, not R7 results:
+# Heuristic blind spot cut-offs: founder weight below BLIND_SPOT_FOUNDER_MAX
+# is considered near-zero. Cohort weight above BLIND_SPOT_COHORT_MIN on the
+# same dimension triggers a blind spot warning. These are engineering
+# heuristics, not R7 results and not a theorem:
 # R7 Proposition 3 concerns a founder weight of exactly zero, and the 2% / 5%
 # cut-offs extend it to near-zero weights for practical budget structures.
 BLIND_SPOT_FOUNDER_MAX = 0.02
@@ -374,7 +375,8 @@ def validate_resource_allocation(
     report.theorem2_applies = worst_bound is not None
     report.herfindahl_cohort = worst_cohort_h
 
-    # --- Proposition 3: Blind spot detection ---
+    # --- Blind spot detection (heuristic 2% / 5% cut-offs; R7 Prop 3 covers
+    # only a founder weight of exactly zero) ---
     from spectral_branding.validators._math import DIMENSIONS
 
     for name, cw in parsed_cohorts.items():
@@ -384,11 +386,13 @@ def validate_resource_allocation(
                 if dim_name not in report.blind_spot_dimensions:
                     report.blind_spot_dimensions.append(dim_name)
                 report.warnings.append(
-                    f"R7 Prop 3: Founder blind spot on '{dim_name}' "
+                    f"Founder blind spot on '{dim_name}' "
                     f"(founder weight = {fw[i]:.3f}, "
                     f"cohort '{name}' weight = {cw[i]:.2f}). "
-                    "Blind spots cause strictly larger alignment gaps "
-                    "than distributed misallocation."
+                    f"Heuristic cut-offs: founder below "
+                    f"{BLIND_SPOT_FOUNDER_MAX:.0%}, cohort above "
+                    f"{BLIND_SPOT_COHORT_MIN:.0%}; R7 Prop 3 covers only a "
+                    "founder weight of exactly zero."
                 )
 
     # --- Theorem 3: Multi-cohort feasibility ---

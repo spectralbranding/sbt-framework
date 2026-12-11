@@ -51,10 +51,10 @@ Score each metric on a 1-10 scale with specific evidence:
 
 ## D/A Goldilocks Zone (v2.0)
 
-Track 0 finding: The optimal D/A ratio is 55-65% designed. Too high (>80%) signals inauthenticity. Too low (<40%) means loss of narrative control. Evidence from 5 brands:
+Track 0 finding: The 55-65% designed range is a calibration on five illustrative brands, not a theorem and not a validated optimum. Treat it as a reference range. In that comparison, a ratio too high (>80%) signals inauthenticity and one too low (<40%) means loss of narrative control. Evidence from 5 brands:
 - Hermès: 80% designed — works only because structural absence IS the strategy
 - IKEA: 75% designed — democratic access creates natural ambient alignment
-- Patagonia: 65% designed — near optimal, ambient reinforces designed
+- Patagonia: 65% designed — at the upper end of the reference range, ambient reinforces designed
 - Tesla: 45% designed — ambient dominates, particularly on ideological dimension
 - Erewhon: 40% designed — ambient (Instagram) IS the brand for most observers
 

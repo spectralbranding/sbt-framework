@@ -32,7 +32,9 @@ schema_version: "0.2"
 #                                mixing_time_bound:numeric, non_ergodic_flag:bool
 #
 # AGGREGATE validators (allowed only in `gates`):
-#   capacity (R4)       n_brands, theoretical_max (int); utilization,
+#   capacity (R4)       n_brands, theoretical_max (int; a heuristic estimate,
+#                       not the R4 bound); utilization (n_brands /
+#                       theoretical_max, so also heuristic),
 #                       min_pairwise_distance, mean_pairwise_distance (numeric)
 #   allocation (R7)     valid:bool; alignment_gap, efficiency_loss,
 #                       herfindahl_founder/cohort, multi_cohort_diameter (numeric);
