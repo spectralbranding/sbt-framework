@@ -135,7 +135,7 @@ All five brand profiles have been retroactively validated against the mathematic
 
 ## Mathematical Validation
 
-Every pipeline output is validated against proven mathematical bounds from eight companion research papers (R0-R7):
+Pipeline output is checked by validators based on eight companion research papers (R0-R7). Most checks apply results proven in those papers; the heuristics and calibrations among them are listed below the table.
 
 | Validator | Paper | What It Checks |
 |-----------|-------|----------------|
