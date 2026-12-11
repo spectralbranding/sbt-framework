@@ -1,13 +1,13 @@
 [![MIT License](https://img.shields.io/badge/Code-MIT-blue.svg)](LICENSE)
 [![CC-BY 4.0](https://img.shields.io/badge/Data-CC--BY_4.0-lightgrey.svg)](LICENSE-data)
-![Last Updated](https://img.shields.io/badge/updated-2026--05--29-success)
+![Last Updated](https://img.shields.io/badge/updated-2026--12--11-success)
 
 # Spectral Brand Theory — Framework & Toolkit
 
 > Brands are stellar objects. You are the observer.
 
 ![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)
-![Framework v2.5.0](https://img.shields.io/badge/Framework-v2.5.0-green.svg)
+![Framework v2.6.0](https://img.shields.io/badge/Framework-v2.6.0-green.svg)
 ![Demonstrated: 5 Brands](https://img.shields.io/badge/Demonstrated-5%20Brands-orange.svg)
 
 ```mermaid
@@ -119,7 +119,7 @@ Each module has a prompt + YAML template in [`templates/`](templates/).
 
 **Demand-side analysis**: Observer cohort weights decompose market demand into eight dimensions. The validators double as investment guides — metamerism detection reveals the cheapest signal portfolio achieving a target perception, capacity analysis identifies profitable unoccupied positions, and trajectory risk flags cohorts where further investment has zero expected return and tracks per-dimension velocity (signed rate of change, direction, acceleration, and time-to-absorption estimates from sequential snapshots).
 
-All five brand profiles have been retroactively validated against the mathematical bounds from R1-R7. Every profile passes metric axioms (R1), no metameric pairs exist among the five (R2), positioning capacity is unconstrained (R4), and trajectory risk is low across all brands (R6).
+All five brand profiles have been retroactively validated against the mathematical bounds from R1-R7. Every profile passes metric axioms (R1), no metameric pairs exist among the five (R2), positioning capacity is not a constraint under the heuristic capacity estimate (R4), and trajectory risk is low across all brands (R6).
 
 ## Key Concepts
 
@@ -130,26 +130,50 @@ All five brand profiles have been retroactively validated against the mathematic
 | **Perception cloud** | Probabilistic cluster of signals forming in an observer's mind |
 | **Conviction collapse** | Threshold event where a cloud crystallizes into a stable brand conviction |
 | **Re-collapse** | Full rebuild of brand conviction from scratch when contradicting evidence arrives |
-| **D/A ratio** | Designed vs. ambient signal balance (optimal zone: 55-65% designed) |
+| **D/A ratio** | Designed vs. ambient signal balance (reference zone: 55-65% designed, a calibration on five brands, not a theorem) |
 | **Coherence type** | Structural category of brand architecture (5 types, each with different resilience) |
 
 ## Mathematical Validation
 
-Every pipeline output is validated against proven mathematical bounds from eight companion research papers (R0-R7):
+Pipeline output is checked by validators based on eight companion research papers (R0-R7). Most checks apply results proven in those papers; the heuristics and calibrations among them are listed below the table.
 
 | Validator | Paper | What It Checks |
 |-----------|-------|----------------|
 | Metric | R1 (Formal Metric) | Signal positivity, simplex constraints, triangle inequality |
 | Metamerism | R2 (Spectral Metamerism) | Brands with similar scores but different 8D structure |
-| Cohort | R3 (Cohort Boundaries) | Over-segmentation, false sharp boundaries |
-| Capacity | R4 (Sphere Packing) | Positioning overcrowding, indistinguishable pairs |
+| Cohort | R3 (Cohort Boundaries) | Over-segmentation; cohort cells whose boundaries are fuzzy under the uniform null (R3 volume bound) |
+| Capacity | R4 (Sphere Packing) | Positioning overcrowding, indistinguishable pairs; the capacity figure is a heuristic estimate, not the R4 bound |
 | Trajectory | R6 (Diffusion Dynamics) | Absorption risk, irreversible perception decline |
 | Specification | R5 (Impossibility) | Organizational spec coverage, cascade consistency |
 | Resource Allocation | R7 (Spectral Resource Allocation) | Optimal dimensional investment, alignment gap, multi-cohort efficiency |
 
 **Signal scale.** Every brand signal is a real number on one scale, 1 to 10. A dimension with no detectable emission is recorded as 1.0, the floor; 0 and negative values are rejected with a message that states this rule, and no replacement value is imputed. Details: [docs/FRAMEWORK.md §3.6.1](docs/FRAMEWORK.md#361-the-brand-signal-space).
 
-The validation module (`src/spectral_branding/validators/`) is Python + numpy/scipy with 168 unit tests. It runs automatically on pipeline output, flagging geometric violations that no amount of prompt engineering can prevent.
+Some printed numbers are heuristics or calibrations, not theorem results, and are labelled as such in the code, the printed reports and the docs: the capacity figure (a heuristic estimate, not the R4 bound), the 2.0 absorption threshold, the 2% and 5% blind-spot cut-offs (heuristics), and the 55-65% designed zone (a calibration).
+
+The validation module (`src/spectral_branding/validators/`) is Python + numpy/scipy with 171 unit tests. It runs automatically on pipeline output, flagging geometric violations that no amount of prompt engineering can prevent.
+
+## Installation and Tests
+
+Clone the repository and synchronise the Python environment:
+
+```bash
+git clone https://github.com/spectralbranding/sbt-framework.git
+cd sbt-framework
+uv sync --extra dev
+```
+
+The project anchor is `pyproject.toml` at the repository root (`name = "sbt-framework"`, `requires-python = ">=3.14,<3.15"`). The full unit-test suite (171 tests) verifies the validator math:
+
+```bash
+uv run pytest -q
+```
+
+Or run the orchestrator for a single-command verification:
+
+```bash
+./reproduce.sh
+```
 
 ## Repository Structure
 
@@ -179,14 +203,37 @@ sbt-framework/
 │       └── ALIBI_ANALOGY.mmd     Structural analogy: alibi finance ↔ SBT
 ├── src/spectral_branding/       Python validation module
 │   └── validators/              7 math-hardened validators (numpy/scipy)
-├── tests/                       168 unit tests for validators and prompt generator
+├── tests/                       171 unit tests for validators and prompt generator
+├── output/
+│   ├── figures/                 generated PNG / SVG / PDF
+│   ├── tables/                  generated CSV / TeX / HTML
+│   └── logs/                    run logs (master_run.log per orchestrator run)
 ├── pyproject.toml               Package config (hatchling + numpy + scipy)
+├── reproduce.sh                 Single-command verification orchestrator
 ├── .github/ISSUE_TEMPLATE/       Bug report and feature request templates
-├── CITATION.cff
+├── CITATION.cff                 Machine-readable citation
 ├── CONTRIBUTING.md              How to report a problem, run the checks, open a pull request
-├── LICENSE
+├── LICENSE                      MIT (code)
+├── LICENSE-data                 CC BY 4.0 (data, figures, tables)
 └── README.md
 ```
+
+## Dependencies
+
+Runtime (`pyproject.toml [project.dependencies]`):
+
+- Python `>=3.14,<3.15`
+- `numpy>=1.26.0`
+- `scipy>=1.12.0`
+
+Development extras (`pyproject.toml [project.optional-dependencies.dev]`):
+
+- `pytest>=8.0.0`
+- `black>=24.0.0`
+- `flake8>=7.0.0`
+- `mypy>=1.8.0`
+
+Install everything with `uv sync --extra dev`. The lockfile (`uv.lock`) is committed for reproducibility.
 
 ## Research
 
@@ -222,6 +269,19 @@ sbt-framework/
 
 ## Citation
 
+Software:
+
+```bibtex
+@software{zharnikov2026sbtframework,
+  title  = {Spectral Brand Theory: AI-Native Brand Analysis Toolkit},
+  author = {Zharnikov, Dmitry},
+  year   = {2026},
+  url    = {https://github.com/spectralbranding/sbt-framework}
+}
+```
+
+Article entry:
+
 ```bibtex
 @article{zharnikov2026sbt,
   title={Spectral Brand Theory: A Computational Framework for
@@ -232,7 +292,7 @@ sbt-framework/
 }
 ```
 
-See [CITATION.cff](CITATION.cff) for machine-readable citation.
+See [CITATION.cff](CITATION.cff) for machine-readable citation. The underlying paper (concept DOI [10.5281/zenodo.18945912](https://doi.org/10.5281/zenodo.18945912)) is referenced under `preferred-citation` and exposed by GitHub / Zenodo "Cite this repository" widgets.
 
 ## Author
 
@@ -244,97 +304,15 @@ The project has a single maintainer, who responds on a best-effort basis. Report
 
 ## License
 
-[MIT](LICENSE) for the code: open-source; use, modify and redistribute with attribution. Data and rendered artifacts: [CC BY 4.0](LICENSE-data).
+Dual-licensed in line with `PUBLIC_MIRROR_STANDARD.md`:
+
+- Code (Python module, scripts, configs, `reproduce.sh`): [MIT](LICENSE). Open-source; use, modify and redistribute with attribution.
+- Data, figures, tables, generated artifacts under `output/` and `data/`: [CC BY 4.0](LICENSE-data).
 
 ## Trademarks
 
-"Spectral Brand Theory" and "Brand Code" are trademarks of Dmitry Zharnikov. The MIT license applies to the source code only and does not grant permission to use the project trademarks. You may fork and modify the code under the MIT License, but derivative works should not use these names in ways that imply endorsement or official affiliation.
+"Spectral Brand Theory" and "Brand Code" are trademarks of Dmitry Zharnikov. The MIT license applies to the source code only and does not grant permission to use the project trademarks. You may fork and modify the code under the MIT License, but derivative works should not use these names in ways that imply endorsement or official affiliation. The dual license does not transfer trademark rights.
 
 ---
 
-## 1 | Getting Started
-
-Clone the repository and synchronise the Python environment:
-
-```bash
-git clone https://github.com/spectralbranding/sbt-framework.git
-cd sbt-framework
-uv sync --extra dev
-```
-
-The project anchor is `pyproject.toml` at the repository root (`name = "sbt-framework"`, `requires-python = ">=3.14,<3.15"`). The full unit-test suite (168 tests) verifies the validator math:
-
-```bash
-uv run pytest -q
-```
-
-Or run the orchestrator for a single-command verification:
-
-```bash
-./reproduce.sh
-```
-
-## 2 | Project Layout
-
-```
-sbt-framework/
-├── prompts/                 7 prompt modules (copy-paste into any LLM)
-├── templates/               YAML output schemas + DIMENSION_GLOSSARY.yaml
-├── data/                    ATOM_TAXONOMY.yaml and other reference data
-├── docs/                    FRAMEWORK.md, GLOSSARY.md, architecture diagrams
-├── src/spectral_branding/   Python validation module (7 validators)
-├── tests/                   168 unit tests
-├── output/
-│   ├── figures/             generated PNG / SVG / PDF
-│   ├── tables/              generated CSV / TeX / HTML
-│   └── logs/                run logs (master_run.log per orchestrator run)
-├── pyproject.toml           Package config (hatchling + numpy + scipy)
-├── reproduce.sh             Single-command verification orchestrator
-├── CITATION.cff             Machine-readable citation
-├── LICENSE                  MIT (code)
-├── LICENSE-data             CC BY 4.0 (data, figures, tables)
-└── README.md
-```
-
-## 4 | Dependencies
-
-Runtime (`pyproject.toml [project.dependencies]`):
-
-- Python `>=3.14,<3.15`
-- `numpy>=1.26.0`
-- `scipy>=1.12.0`
-
-Development extras (`pyproject.toml [project.optional-dependencies.dev]`):
-
-- `pytest>=8.0.0`
-- `black>=24.0.0`
-- `flake8>=7.0.0`
-- `mypy>=1.8.0`
-
-Install everything with `uv sync --extra dev`. The lockfile (`uv.lock`) is committed for reproducibility.
-
-## 6 | Citation
-
-```bibtex
-@software{zharnikov2026sbtframework,
-  title  = {Spectral Brand Theory: AI-Native Brand Analysis Toolkit},
-  author = {Zharnikov, Dmitry},
-  year   = {2026},
-  url    = {https://github.com/spectralbranding/sbt-framework}
-}
-```
-
-Machine-readable metadata in [`CITATION.cff`](CITATION.cff). The underlying paper (concept DOI [10.5281/zenodo.18945912](https://doi.org/10.5281/zenodo.18945912)) is referenced under `preferred-citation` and exposed by GitHub / Zenodo "Cite this repository" widgets.
-
-## 7 | Licence
-
-Dual-licensed in line with `PUBLIC_MIRROR_STANDARD.md`:
-
-- Code (Python module, scripts, configs, `reproduce.sh`): MIT — see [`LICENSE`](LICENSE).
-- Data, figures, tables, generated artifacts under `output/` and `data/`: Creative Commons Attribution 4.0 International (CC BY 4.0) — see [`LICENSE-data`](LICENSE-data).
-
-Trademark notice above applies to the project names; the dual licence does not transfer trademark rights.
-
----
-
-*Last updated: 2026-05-29*
+*Last updated: 2026-12-11*

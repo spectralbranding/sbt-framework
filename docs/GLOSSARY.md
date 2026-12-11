@@ -28,7 +28,7 @@
 - **Dimension Velocity**: rate of change of a dimension's signal score per time period
 - **Velocity Direction**: categorical summary of velocity — "rising", "falling", or "stable"
 - **Dimension Acceleration**: rate of change of velocity across periods (requires 3+ snapshots)
-- **Time-to-Absorption Estimate**: projected periods until a falling dimension reaches the absorbing-state floor
+- **Time-to-Absorption Estimate**: projected periods until a falling dimension reaches the heuristic absorption threshold (2.0 on the 1-10 scale)
 
 ### v2.2 Additions (Signal Dissemination Layer)
 - **Signal Field**: spatiotemporal set of brand signals in a given environment
@@ -225,13 +225,13 @@ The proportion of a brand's signal environment that is intentionally designed ve
 - **Ambient (A)**: externally generated atoms the brand does not control — reviews, news coverage, competitor framing, cultural commentary, CEO public behavior
 - **Synthetic (S)**: AI-generated atoms — LLM summaries, synthetic reviews, algorithmic recommendations, deepfakes
 
-**Exploratory optimal zone hypothesis**: the five-brand comparison suggests a possible optimal designed signal proportion around 55-65%. Within this zone, the brand maintains sufficient control to steer perception while retaining enough organic, uncontrolled signal to generate authentic ambient validation. Outside this zone: brands above ~70% designed risk appearing over-engineered and lack genuine ambient defenders; brands below ~40% designed have lost effective control of their narrative.
+**Exploratory optimal zone hypothesis**: the five-brand comparison suggests a possible optimal designed signal proportion around 55-65%. The range is a calibration on five illustrative cases, not a theorem. Within this zone, the brand maintains sufficient control to steer perception while retaining enough organic, uncontrolled signal to generate authentic ambient validation. Outside this zone: brands above ~70% designed risk appearing over-engineered and lack genuine ambient defenders; brands below ~40% designed have lost effective control of their narrative.
 
 **Strategic interpretation**: D/A < 0.40 (designed signals below 40% of the total environment) is a structural problem that communication alone cannot solve. Adding more designed signals when ambient signals dominate only dilutes, rather than corrects, the signal environment. The structural fix requires reducing ambient contamination at source, not increasing designed output volume.
 
 **Key qualifier**: the direction of ambient signals matters as much as the ratio. A brand with 35% ambient but strongly aligned ambient (e.g., Hermès' earned exclusivity) outperforms a brand with 25% ambient that is passive and neutral. High ambient volume with amplifying direction is structurally different from high ambient volume with contradictory direction.
 
-- **Exploratory hypothesis status**: the Goldilocks zone (55-65%) is derived from five illustrative cases. Larger-sample empirical validation is required. See Part 7.4 and H1.
+- **Exploratory hypothesis status**: the Goldilocks zone (55-65%) is a calibration on five illustrative cases, not a theorem. Larger-sample empirical validation is required. See Part 7.4 and H1.
 - **See also**: Designed Signal, Ambient Signal, Synthetic Signal, Structural Absence, H1 (Part 9)
 
 ### Encounter Bundle
@@ -625,7 +625,7 @@ The rate of change of a dimension's velocity across consecutive periods. Require
 
 ### Time-to-Absorption Estimate (v2.3)
 
-Projected number of periods until a dimension with negative velocity reaches the absorbing-state floor (score of 1.0 on the 1-10 scale). Returns `None` when direction is not `falling` or when fewer than two snapshots are available.
+Projected number of periods until a dimension with negative velocity reaches the absorption threshold, a heuristic value of 2.0 on the 1-10 scale (`ABSORPTION_THRESHOLD`). The threshold flags risk before the absorbing-state floor of 1.0 is reached; it is an engineering heuristic, not an R6 result and not a theorem. Returns `None` when direction is not `falling` or when fewer than two snapshots are available.
 
 - **Calculation**: linear extrapolation from current score and velocity; does not account for acceleration
 - **Interpretation**: a short time-to-absorption on a high-weight dimension is a structural red flag. The brand is on a trajectory where that dimension will effectively cease contributing to observer conviction.
@@ -1015,7 +1015,7 @@ The validation framework for measurement instruments that have no ground-truth s
 | Metric | What It Measures | Discovered In |
 |--------|-----------------|---------------|
 | **Coherence Type** | Qualitative type of brand coherence (ecosystem/signal/identity/experiential_asymmetry/incoherent) | Cross-study (all 5 brands) |
-| **D/A Ratio** | Designed vs ambient signal balance; Goldilocks zone = 55-65% designed | IKEA, cross-study |
+| **D/A Ratio** | Designed vs ambient signal balance; Goldilocks zone = 55-65% designed (calibration on five cases, not a theorem) | IKEA, cross-study |
 | **Cloud Valence** | Whether cloud is positive/negative/ambivalent; negative clouds strengthen under disruption | Tesla (Boycotter) |
 | **Cloud Formation Mode** | How cloud formed (standard/mediated/stalled); mediated may never collapse | Erewhon (Digital Observer) |
 | **Temporal Mode** | Heritage vs currency relationship with time; heritage compounds non-linearly | Erewhon vs Hermès |
@@ -1036,7 +1036,7 @@ The validation framework for measurement instruments that have no ground-truth s
 | **Dimension Velocity** | Rate of change per period on the 1-10 scale; stable threshold ±0.5 | `VelocityReport.velocity` |
 | **Velocity Direction** | Categorical trend per dimension: rising / falling / stable | `VelocityReport.direction` |
 | **Dimension Acceleration** | Rate of change of velocity; requires 3+ snapshots | `VelocityReport.acceleration` |
-| **Time-to-Absorption Estimate** | Projected periods until a falling dimension hits the absorbing floor (1.0) | `VelocityReport.periods_to_absorption` |
+| **Time-to-Absorption Estimate** | Projected periods until a falling dimension reaches the heuristic absorption threshold (2.0) | `VelocityReport.periods_to_absorption` |
 
 ---
 

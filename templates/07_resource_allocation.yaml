@@ -203,6 +203,8 @@ gap_table:
 
 # --- Step 5: Blind Spot Inventory ---
 # Dimensions where founder invests near-zero but cohort values significantly.
+# The cut-offs (founder weight below 0.02, cohort weight above 0.05) and the
+# severity bands are heuristics, not R7 results and not a theorem.
 
 blind_spots:
   - dimension: social

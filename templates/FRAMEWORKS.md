@@ -279,7 +279,7 @@ graph LR
 
 **What it does**: Proves optimal allocation theorems for multi-dimensional brand investment. Four theorems: optimal allocation proportional to cohort weights / cost, alignment gap lower bounded when the founder is at least as concentrated as the cohort (Theorem 2, corrected in R7 v2.0.0), multi-cohort efficiency bounded by Fisher-Rao ball radius, cost-minimizing metamers.
 
-**How SBT uses it**: R7 is the mathematical engine for Module 7. Every computation — alignment gap, blind spot detection, multi-cohort feasibility, optimal allocation — derives from R7's theorems. The Python validator enforces these bounds at runtime.
+**How SBT uses it**: R7 is the mathematical engine for Module 7. The alignment gap, multi-cohort feasibility and optimal allocation computations derive from R7's theorems, and the Python validator enforces those bounds at runtime. Blind spot detection uses heuristic cut-offs (founder weight below 2%, cohort weight above 5%) that are not R7 results; R7 Proposition 3 concerns a founder weight of exactly zero.
 
 ### Secondary: MaxDiff / Best-Worst Scaling
 

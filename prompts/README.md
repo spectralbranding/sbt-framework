@@ -15,7 +15,7 @@ A set of 7 structured prompts for analyzing any brand through the Spectral Brand
 - **Cloud formation modes**: standard, mediated, stalled
 - **Cloud valence**: positive/negative/ambivalent with asymmetric resilience
 - **Temporal compounding curve**: Heritage compounds non-linearly over decades
-- **D/A Goldilocks zone**: Optimal designed/ambient ratio is 55-65%
+- **D/A Goldilocks zone**: Reference designed/ambient range of 55-65%, a calibration on five illustrative brands (not a theorem)
 - **Brand health vs power independence**: A brand can be maximally famous and structurally broken
 
 Each module includes:

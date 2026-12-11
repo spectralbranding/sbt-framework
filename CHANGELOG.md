@@ -7,6 +7,67 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [2.6.0] — 2026-12-11
+
+### Changed
+- **Capacity analyser labelled as a heuristic estimate** (#9): `capacity_analyzer.py` passes an
+  Aitchison distance as the angular radius of a spherical cap on S^7 without a derived conversion
+  between the two units, so its output is not the R4 bound (1/eps)^8. The module docstring, the
+  constants' comments, the docstrings of `estimate_packing_capacity` and `CapacityReport`, the
+  warning text, the `validate.py` summary line, `docs/validator_query_schema_v0.2.yaml`, `README.md`
+  and `docs/FRAMEWORK.md` now call the figure a heuristic estimate. The warning no longer reads
+  "R4 bound: S^7_+ supports at most ..."; it now reads "Capacity (heuristic estimate, not the R4
+  bound): about N distinguishable positions ...". The computation is unchanged (2,011,078 positions
+  at the default separation of 0.15). No public name changed: `CapacityReport.theoretical_max`
+  and `utilization` keep their names and meaning, but both are heuristic. The new constant
+  `CAPACITY_ESTIMATE_LABEL` defines the label.
+- **Heuristics and calibrations labelled** (#10), in code, printed text and docs:
+  - The absorption threshold of 2.0 (`ABSORPTION_THRESHOLD`) is a heuristic, not an R6 result. The
+    risk warning and the velocity warning now say so, and the velocity warning names the heuristic
+    threshold instead of "the absorbing boundary".
+  - The blind-spot cut-offs (founder weight below 2%, cohort weight above 5%) and the severity
+    bands are heuristics, not R7 results. The blind-spot warning no longer cites "R7 Prop 3" for
+    them and no longer claims that blind spots cause strictly larger alignment gaps. It states the
+    cut-offs and that R7 Proposition 3 covers only a founder weight of exactly zero. The same label
+    is added to prompt 07, `templates/07_resource_allocation.yaml`,
+    `templates/DIMENSION_GLOSSARY.yaml` (which said blind spots were "proven") and
+    `templates/FRAMEWORKS.md`.
+  - The 55-65% designed range of the D/A zone is a calibration on five illustrative cases, not a
+    theorem or a proven optimum: `docs/FRAMEWORK.md` (§3.6.4 consequence 3, §5.4, H1),
+    `docs/GLOSSARY.md`, prompts 04 and 05, `prompts/README.md`, `templates/04_coherence_audit.yaml`
+    and `README.md`. `docs/FRAMEWORK.md` now says so in the computational-enforcement paragraph too.
+- **Documentation matches the code for time-to-absorption** (#10): `docs/FRAMEWORK.md` and
+  `docs/GLOSSARY.md` said the estimate counts periods until the absorbing-state floor of 1.0. The
+  code counts periods until the heuristic threshold of 2.0. The docs now state the 2.0 threshold.
+  The code is unchanged.
+- **Withdrawn and superseded numbers** (#11): searched `docs/`, `prompts/`, `templates/` and the
+  README for the quadratic R7 Theorem 2 bound (`H(f,c)^2 / (2 * lambda * alpha_bar)`), the .57 R3
+  constant and values derived from them. No copy of either number remained. The Module 7 example
+  values (alignment gap .053, efficiency loss .032, lower bound .032, Herfindahl indices .187 and
+  .145) were recomputed from the founder and cohort weights stated in the example and agree with
+  the validator output, so no number was changed or removed. One superseded description was
+  corrected: the README validator table said the cohort check flags "false sharp boundaries"; it
+  now states what the check reports (cohort cells with fuzzy boundaries under the uniform null,
+  the R3 volume bound).
+- **README sections merged** (#12): the unnumbered and numbered section sets are now one sequence
+  without numbering. Citation and License appear once each. The README previously had two
+  Citation sections (an article entry and a software entry) and two License sections; both BibTeX
+  entries are kept under one Citation heading, and the two licence texts are merged. The numbered
+  Getting Started, Project Layout and Dependencies content is kept as "Installation and Tests",
+  as additions to the single Repository Structure tree (`output/`, `reproduce.sh`,
+  `LICENSE-data`), and as "Dependencies". The DOI links are unchanged. The test count in the README
+  is updated to 171.
+- Version 2.6.0 in `pyproject.toml`, `CITATION.cff` (version and date-released; the DOI is
+  unchanged), the README badge and the bug report template placeholder.
+
+### Added
+- Tests for the capacity label and the unchanged default estimate (`test_validators.py`, replacing
+  `test_r4_warning_present`, which matched the text "R4 bound" and so would also match the new
+  warning), for the labelled absorption threshold, and for the labelled blind-spot cut-offs
+  (171 tests).
+
+---
+
 ## [2.5.0] — 2026-11-26
 
 ### Changed
