@@ -4,10 +4,12 @@ Module 7 prompt generation with balanced dimension ordering.
 Implements the PRISM-B (Perception Response Instrument for Structured
 Measurement — Brand) elicitation prompt builder.
 
-Background: synthetic cohort experiments (Run 15b) found a primacy effect
-in JSON-based PRISM-B elicitation (eta-sq=.217).  Dimensions listed first
-receive ~15.4% weight; dimensions listed last receive ~8.0%.  This module
-supports three ordering modes so researchers can apply counterbalancing.
+Background: in R15's serial-position experiment (Experiment E, 2,400
+calls), JSON allocation prompts gave the dimension listed first a mean
+weight of ~15.4% and the dimension listed last ~8.0% (positions 1-2 against
+7-8: Cohen's d = 1.39).  In Likert format the effect was small (d = .22).
+This module supports three ordering modes so researchers can apply
+counterbalancing.
 
 Ordering modes:
   "canonical"   — fixed S-N-I-E-So-Ec-C-T order (default, backward-compatible)
@@ -16,8 +18,10 @@ Ordering modes:
   "random"      — random permutation per call; seed parameter for reproducibility
 
 References:
-  R15: Spectral Metamerism in AI-Mediated Brand Perception (Zharnikov 2026v)
-       Zenodo DOI 10.5281/zenodo.19422427 — primacy effect finding
+  R15: Dimensional Collapse in AI-Mediated Search: Large Language Models as
+       Metameric Observers of Brand Advertising (Zharnikov 2026v)
+       Zenodo DOI 10.5281/zenodo.19422427 — Experiment E (serial position);
+       data DOI 10.57967/hf/8436
 """
 
 from __future__ import annotations

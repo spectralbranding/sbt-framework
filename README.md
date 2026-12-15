@@ -84,7 +84,7 @@ Each module has a prompt + YAML template in [`templates/`](templates/).
 - **Code Execution Mode**: When the LLM has a Python sandbox (Claude tools, GPT Code Interpreter, any agent), it runs `validate_resource_allocation()` directly — the math is computed by deterministic code, not LLM inference. Zero hallucination on the hard numbers.
 - **Data quality gates**: Every output is tagged with its data source (`survey`, `financial_report`, `llm_estimate`). Estimated inputs trigger a mandatory warning: results are indicative only until validated with real data. If >30% of budget cannot be mapped to dimensions, the tool refuses to produce results rather than guess.
 - **Clarification protocol**: When budget items are ambiguous (e.g., "marketing" spans Narrative, Semiotic, Social), the LLM asks the user to clarify the split rather than estimating silently.
-- **Balanced dimension ordering** (`dimension_order`): PRISM-B elicitation experiments found a primacy effect in JSON-based prompts (eta-sq=.217 — dimensions listed first receive ~15.4% weight vs ~8.0% for last). The `generate_prism_b_prompt()` function supports three modes to counterbalance this bias:
+- **Balanced dimension ordering** (`dimension_order`): In R15's serial-position experiment (Zharnikov 2026v, Experiment E, 2,400 calls), JSON allocation prompts gave the dimension listed first a mean weight of about 15.4% and the dimension listed last about 8.0% (positions 1-2 against 7-8: Cohen's d = 1.39); in Likert format the effect was small (d = .22). The `generate_prism_b_prompt()` function supports three modes to counterbalance this bias:
 
   | Mode | Behavior |
   |------|----------|
