@@ -7,6 +7,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [Unreleased]
+
+### Changed
+- **Primacy figure corrected** (#28): `README.md`, the `prompt_generator.py` module docstring and
+  `ROADMAP.md` motivated `dimension_order` with a "Run 15b" primacy effect of eta-sq=.217, which R15
+  (Zharnikov 2026v) no longer reports. They now cite R15's Experiment E (2,400 calls, data DOI
+  10.57967/hf/8436): in JSON allocation prompts a mean weight of about 15.4% at position 1 and 8.0%
+  at position 8, Cohen's d = 1.39 for positions 1-2 against 7-8, and d = .22 in Likert format. The
+  docstring also gives R15's current title. No code changed.
+
+---
+
 ## [2.6.0] — 2026-12-11
 
 ### Changed
